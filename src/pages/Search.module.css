@@ -1,0 +1,206 @@
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sortSelect {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0 16px 0 0;
+  cursor: pointer;
+  color: var(--color-ink);
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-ink) 50%),
+    linear-gradient(135deg, var(--color-ink) 50%, transparent 50%);
+  background-position:
+    calc(100% - 6px) 55%,
+    calc(100% - 2px) 55%;
+  background-size:
+    4px 4px,
+    4px 4px;
+  background-repeat: no-repeat;
+}
+
+.body {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.filters {
+  width: 260px;
+  flex-shrink: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 96px;
+}
+
+.filtersHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.group legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.main {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.activeRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.count {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 24px;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+}
+
+.compareToggle {
+  padding: 10px 0 0 4px;
+}
+
+.tray {
+  position: sticky;
+  bottom: 20px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 10px 10px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  box-shadow: 0 12px 32px rgba(22, 24, 29, 0.18);
+}
+
+.trayText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.trayNames {
+  color: var(--color-stone);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px;
+  text-align: center;
+}
+
+.emptyBody {
+  max-width: 560px;
+}
+
+.fixes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.fixButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.tip {
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-warning-soft);
+  color: var(--color-ink);
+}
+
+@media (max-width: 1180px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filters {
+    width: 100%;
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+  }
+  .filtersHead {
+    width: 100%;
+  }
+  .searchRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .empty {
+    padding: 32px 20px;
+  }
+  .tray {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+  }
+}

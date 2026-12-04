@@ -1,0 +1,47 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  width: fit-content;
+}
+
+.box {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-stone);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 100ms ease;
+}
+
+.row:hover .box {
+  border-color: var(--color-muted);
+}
+
+.on,
+.row:hover .on {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+input:focus-visible + .box {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.ink {
+  color: var(--color-ink);
+}
+.primary {
+  color: var(--color-primary);
+}
+.muted {
+  color: var(--color-muted);
+}

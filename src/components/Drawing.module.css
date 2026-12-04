@@ -1,0 +1,38 @@
+.drawing {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--color-surface);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.layer {
+  position: absolute;
+}
+
+.label {
+  position: absolute;
+  font-size: 11px;
+  line-height: normal;
+  white-space: nowrap;
+  font-variation-settings: "opsz" 9;
+}
+
+.blue {
+  color: #2e46d9;
+}
+.pink {
+  color: #d9478e;
+}
+.level {
+  color: #16181d;
+  font-size: 10px;
+}

@@ -1,0 +1,151 @@
+.page {
+  gap: 28px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.columns {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.panel {
+  flex: 1 0 0;
+  min-width: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.breakdown {
+  gap: 18px;
+}
+
+.breakdown > div {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: opacity 150ms ease;
+}
+
+.dim {
+  opacity: 0.55;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 200px;
+  resize: vertical;
+  padding: 16px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-ink);
+  outline: none;
+}
+
+.textarea:focus {
+  border-color: var(--color-ink);
+}
+
+.upload {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.staleNote {
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-warning-soft);
+}
+
+.reqs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.req {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.req > img {
+  flex-shrink: 0;
+}
+
+.divider {
+  border: 0;
+  height: 1px;
+  background: var(--color-line);
+  margin: 0;
+}
+
+.suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+
+.suggestion:hover {
+  background: var(--color-primary-soft);
+}
+
+.sgLabel {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.searchBtn {
+  align-self: flex-start;
+}
+
+@media (max-width: 900px) {
+  .columns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

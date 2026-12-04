@@ -1,0 +1,100 @@
+.home {
+  padding-top: 72px;
+  gap: 56px;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+}
+
+.copy {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.popular {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-soft);
+}
+
+.ctaText {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.collage {
+  flex-shrink: 0;
+  width: 496px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 220px;
+}
+
+.drawingTile {
+  width: 220px;
+}
+
+.values {
+  display: flex;
+  gap: 16px;
+}
+
+.value {
+  flex: 1 0 0;
+  min-width: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (max-width: 1180px) {
+  .collage {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .home {
+    padding-top: 40px;
+  }
+  .values {
+    flex-direction: column;
+  }
+  .cta {
+    flex-wrap: wrap;
+  }
+}

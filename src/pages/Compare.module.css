@@ -1,0 +1,120 @@
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  min-width: 760px;
+}
+
+.row {
+  display: grid;
+}
+
+.bodyRow {
+  border-top: 1px solid var(--color-line);
+}
+
+.marked {
+  background: var(--color-primary-soft);
+}
+
+.labelCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0 16px 24px;
+}
+
+.headLabel {
+  align-items: flex-start;
+  padding-top: 24px;
+}
+
+.cell {
+  border-left: 1px solid var(--color-line);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.headCell {
+  padding: 20px;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.headLink {
+  display: block;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.remove {
+  color: var(--color-muted);
+}
+
+.remove:hover {
+  color: var(--color-error);
+  text-decoration: underline;
+}
+
+.addCell {
+  align-items: center;
+  justify-content: center;
+}
+
+.addBox {
+  width: 100%;
+  max-width: 240px;
+  height: 150px;
+  border: 1.5px dashed var(--color-stone);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 0 12px;
+}
+
+.addBox:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.empty {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
