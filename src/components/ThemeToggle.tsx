@@ -4,13 +4,9 @@ import s from "./ThemeToggle.module.css";
 type Theme = "light" | "dark";
 const KEY = "parti:theme";
 
-function systemTheme(): Theme {
-  return typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
+/** Light by default; dark only if the student picked it earlier. */
 function initialTheme(): Theme {
-  const set = document.documentElement.dataset.theme;
-  return set === "light" || set === "dark" ? set : systemTheme();
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 /** Switches between the white and dark grey-blue themes; the choice is remembered in this browser. */
