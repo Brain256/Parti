@@ -5,8 +5,42 @@
   gap: 12px;
 }
 
+.stage {
+  position: relative;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  padding: 0 6px;
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 220px;
+  max-width: 360px;
+}
+
+.tool input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-ink);
+}
+
 .canvas {
   width: 100%;
+  height: clamp(340px, 60vw, 520px);
   border-radius: 10px;
   overflow: hidden;
   background: var(--color-sunken);

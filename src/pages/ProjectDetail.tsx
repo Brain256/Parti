@@ -177,12 +177,12 @@ export function ProjectDetail() {
             {tab === "model" && massing[p.slug] && (
               <figure className={`card ${s.drawingCard}`}>
                 <Suspense fallback={<div className={s.modelLoading}>Loading 3D model…</div>}>
-                  <MassingViewer model={massing[p.slug]} label={p.name} />
+                  <MassingViewer slug={p.slug} label={p.name} />
                 </Suspense>
                 <figcaption className={s.caption}>
                   <div className={s.captionHead}>
-                    <span className="t-h3">Massing model</span>
-                    <span className="t-small c-muted">Simplified · free to view</span>
+                    <span className="t-h3">3D model</span>
+                    <span className="t-small c-muted">Study model · free to view</span>
                   </div>
                   <p className="t-small c-muted">{massing[p.slug].caption}</p>
                 </figcaption>
