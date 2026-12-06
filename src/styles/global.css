@@ -35,7 +35,7 @@
   --type-rowhouse-soft: #fbeedd;
 
   --font-sans: "DM Sans Variable", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Libre Franklin Variable", "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -149,22 +149,21 @@ h4 {
 
 /* Typography: the text styles defined in Figma */
 .t-display {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 64px;
-  line-height: 68px;
-  letter-spacing: -1.5px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 60px;
+  line-height: 64px;
+  letter-spacing: -1px;
 }
 .t-h1 {
-  font-family: var(--font-display);
-  font-weight: 750;
-  font-size: 38px;
-  line-height: 44px;
-  letter-spacing: -0.8px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 46px;
+  letter-spacing: -0.5px;
 }
 .t-h2 {
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 22px;
   line-height: 28px;
   letter-spacing: -0.2px;
@@ -260,11 +259,11 @@ h4 {
     --page-x: 20px;
   }
   .t-display {
-    font-size: 48px;
-    line-height: 52px;
+    font-size: 42px;
+    line-height: 46px;
   }
   .t-h1 {
-    font-size: 30px;
-    line-height: 36px;
+    font-size: 32px;
+    line-height: 38px;
   }
 }
