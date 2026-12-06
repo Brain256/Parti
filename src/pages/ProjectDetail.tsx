@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import backIcon from "../assets/icons/back.svg";
 import bulbIcon from "../assets/icons/bulb.svg";
@@ -22,6 +22,16 @@ import s from "./ProjectDetail.module.css";
 
 type Tab = "drawings" | "model" | "photos" | "materials" | "site";
 
+/** Isometric cube, used to mark the 3D model. */
+function CubeIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinejoin="round" aria-hidden>
+      <path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z" />
+      <path d="M4 7.4 12 12l8-4.6M12 12v9.2" />
+    </svg>
+  );
+}
+
 // The 3D viewer (and the three.js library) only downloads when someone opens the 3D tab.
 const MassingViewer = lazy(() => import("../components/MassingViewer"));
 
@@ -33,6 +43,7 @@ export function ProjectDetail() {
   const [paywallOpen, setPaywallOpen] = useState(false);
   const [saveOpen, setSaveOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const tabsRef = useRef<HTMLDivElement>(null);
 
   if (!project) return <NotFound />;
 
@@ -47,6 +58,12 @@ export function ProjectDetail() {
     if (!p.cad) return;
     if (plan === "free") setPaywallOpen(true);
     else showToast(`Preparing DWG and Rhino files for ${p.name}… (downloads are simulated in this prototype)`);
+  };
+
+  const open3d = () => {
+    setTab("model");
+    // wait for the 3D tab to render, then bring it into view
+    requestAnimationFrame(() => tabsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
 
   const onCopy = async () => {
@@ -121,14 +138,25 @@ export function ProjectDetail() {
 
       <div className={s.body}>
         <div className={s.main}>
-          <Photo project={p} height={400} radius={16} eager />
-          <div className={s.tabs} role="tablist" aria-label="Project content">
+          <div className={s.hero}>
+            <Photo project={p} height={400} radius={16} eager />
+            {massing[p.slug] && (
+              <button type="button" className={s.view3d} onClick={open3d}>
+                <CubeIcon size={20} />
+                <span>Explore in 3D</span>
+                <span className={s.view3dHint}>Free</span>
+              </button>
+            )}
+          </div>
+          <div ref={tabsRef} className={s.tabs} role="tablist" aria-label="Project content">
             <Chip role="tab" selected={tab === "drawings"} aria-selected={tab === "drawings"} onClick={() => setTab("drawings")}>
               Drawings ({drawingCount})
             </Chip>
             {massing[p.slug] && (
-              <Chip role="tab" selected={tab === "model"} aria-selected={tab === "model"} onClick={() => setTab("model")}>
+              <Chip role="tab" selected={tab === "model"} aria-selected={tab === "model"} onClick={() => setTab("model")} className={s.modelTab}>
+                <CubeIcon size={16} />
                 3D model
+                <span className={s.newPill}>New</span>
               </Chip>
             )}
             <Chip role="tab" selected={tab === "photos"} aria-selected={tab === "photos"} onClick={() => setTab("photos")}>
