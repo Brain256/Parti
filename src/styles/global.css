@@ -1,6 +1,8 @@
-/* Design tokens. Light theme only: plain white background.
+/* Design tokens: mirrors the colour variables in the Figma file */
+/* Design tokens. Light (plain white) is the default; dark grey-blue is opt-in via the toggle.
    Blue is the one brand colour; project types get their own colour (--type-*). */
 :root {
+  color-scheme: light;
   --color-paper: #ffffff;
   --color-surface: #ffffff;
   --color-sunken: #f3f5f9;
@@ -46,6 +48,43 @@
   --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.18);
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #19212d;
+  --color-surface: #222c3a;
+  --color-sunken: #1c2430;
+  --color-ink: #e9edf3;
+  --color-muted: #a7b0bf;
+  --color-line: #333f52;
+  --color-stone: #4a576d;
+  --color-primary: #7f95ff;
+  --color-primary-hover: #9aabff;
+  --color-primary-soft: #28335a;
+  --color-accent: #f283b9;
+  --color-accent-hover: #f69bc8;
+  --color-accent-soft: #482639;
+  --color-success: #5ccb94;
+  --color-success-soft: #1d3a2f;
+  --color-error: #f2857b;
+  --color-error-soft: #4a2624;
+  --color-warning-soft: #4a3f1d;
+  --color-chip-hover: #d3d9e3;
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --type-mid-rise: #8ea1ff;
+  --type-mid-rise-soft: #28335a;
+  --type-student: #c39bff;
+  --type-student-soft: #3a2a57;
+  --type-mixed-use: #5fd0c8;
+  --type-mixed-use-soft: #183d3c;
+  --type-rowhouse: #f0ad5c;
+  --type-rowhouse-soft: #45321b;
+}
+
+/* Dark-ink icons are recoloured in the dark theme */
+:root[data-theme="dark"] .icon-ink {
+  filter: invert(1) hue-rotate(180deg);
+}
+
 *,
 *::before,
 *::after {
@@ -60,7 +99,6 @@ body {
 
 body {
   background: var(--color-paper);
-  transition: background-color 150ms ease;
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-variation-settings: "opsz" 14;

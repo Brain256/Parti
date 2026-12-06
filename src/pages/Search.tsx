@@ -91,7 +91,7 @@ export function Search() {
       <div className={s.body}>
         <aside className={`card ${s.filters}`} aria-label="Filters">
           <div className={s.filtersHead}>
-            <img src={filtersIcon} width={18} height={18} alt="" />
+            <img src={filtersIcon} width={18} height={18} alt="" className="icon-ink" />
             <h2 className="t-h3">Filters</h2>
           </div>
           {filterGroups.map((g) => (
