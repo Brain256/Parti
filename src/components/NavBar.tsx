@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import mark from "../assets/icons/mark.svg";
 import { Badge } from "./Badge";
+import { ThemeToggle } from "./ThemeToggle";
 import { useApp } from "../state/AppState";
 import s from "./NavBar.module.css";
 
@@ -17,7 +18,7 @@ export function NavBar() {
     <header className={s.bar}>
       <div className={s.inner}>
         <Link to="/" className={s.logo} aria-label="Parti home">
-          <img src={mark} width={28} height={28} alt="" />
+          <img src={mark} width={28} height={28} alt="" className="icon-ink" />
           <span className="t-h2">Parti</span>
         </Link>
         <nav className={s.links} aria-label="Main">
@@ -29,6 +30,7 @@ export function NavBar() {
           ))}
         </nav>
         <div className={s.right}>
+          <ThemeToggle />
           {plan === "pro-trial" ? <Badge tone="accent">Pro · Trial</Badge> : <Badge tone="success">Student · Free</Badge>}
           <div className={s.avatar} title="Michelle Doe">
             MD

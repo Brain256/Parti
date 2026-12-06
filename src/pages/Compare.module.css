@@ -23,7 +23,35 @@
 }
 
 .table {
-  min-width: 760px;
+  --label-col: 200px;
+  min-width: 640px;
+}
+
+/* Bold row labels so they read apart from the values */
+.rowLabel {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.plan {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.fitCell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+@media (max-width: 900px) {
+  .table {
+    --label-col: 130px;
+  }
 }
 
 .row {

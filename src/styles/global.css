@@ -1,25 +1,41 @@
 /* Design tokens: mirrors the colour variables in the Figma file */
+/* Design tokens. Light theme is plain white; dark theme is a dark grey-blue.
+   Blue is the one brand colour; project types get their own colour (--type-*). */
 :root {
-  --color-paper: #f5f3ee;
+  color-scheme: light;
+  --color-paper: #ffffff;
   --color-surface: #ffffff;
-  --color-ink: #16181d;
-  --color-muted: #6a6a63;
-  --color-line: #e2ded5;
-  --color-stone: #d8d2c4;
+  --color-sunken: #f3f5f9;
+  --color-ink: #121826;
+  --color-muted: #545d6e;
+  --color-line: #e1e5ec;
+  --color-stone: #c5ccd8;
   --color-primary: #2e46d9;
   --color-primary-hover: #2539b8;
   --color-primary-soft: #e7eafb;
-  --color-accent: #d9478e;
-  --color-accent-hover: #c23a7c;
+  --color-accent: #c93a80;
+  --color-accent-hover: #b02f6f;
   --color-accent-soft: #fbe6f0;
-  --color-success: #1f8a5b;
+  --color-success: #1a7a50;
   --color-success-soft: #e2f3ea;
   --color-error: #c3362b;
   --color-error-soft: #fbe7e5;
   --color-warning-soft: #fff3d6;
+  --color-chip-hover: #2a3140;
+  --shadow-card: 0 8px 24px rgba(18, 24, 38, 0.08);
+
+  /* Project-type colours */
+  --type-mid-rise: #2e46d9;
+  --type-mid-rise-soft: #e7eafb;
+  --type-student: #7a3fd1;
+  --type-student-soft: #efe6fb;
+  --type-mixed-use: #0f7f7a;
+  --type-mixed-use-soft: #dff3f1;
+  --type-rowhouse: #b5650d;
+  --type-rowhouse-soft: #fbeedd;
 
   --font-sans: "DM Sans Variable", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-display: "Libre Franklin Variable", "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -30,6 +46,82 @@
 
   --page-x: 96px;
   --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-paper: #19212d;
+    --color-surface: #222c3a;
+    --color-sunken: #1c2430;
+    --color-ink: #e9edf3;
+    --color-muted: #a7b0bf;
+    --color-line: #333f52;
+    --color-stone: #4a576d;
+    --color-primary: #7f95ff;
+    --color-primary-hover: #9aabff;
+    --color-primary-soft: #28335a;
+    --color-accent: #f283b9;
+    --color-accent-hover: #f69bc8;
+    --color-accent-soft: #482639;
+    --color-success: #5ccb94;
+    --color-success-soft: #1d3a2f;
+    --color-error: #f2857b;
+    --color-error-soft: #4a2624;
+    --color-warning-soft: #4a3f1d;
+    --color-chip-hover: #d3d9e3;
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --type-mid-rise: #8ea1ff;
+    --type-mid-rise-soft: #28335a;
+    --type-student: #c39bff;
+    --type-student-soft: #3a2a57;
+    --type-mixed-use: #5fd0c8;
+    --type-mixed-use-soft: #183d3c;
+    --type-rowhouse: #f0ad5c;
+    --type-rowhouse-soft: #45321b;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #19212d;
+  --color-surface: #222c3a;
+  --color-sunken: #1c2430;
+  --color-ink: #e9edf3;
+  --color-muted: #a7b0bf;
+  --color-line: #333f52;
+  --color-stone: #4a576d;
+  --color-primary: #7f95ff;
+  --color-primary-hover: #9aabff;
+  --color-primary-soft: #28335a;
+  --color-accent: #f283b9;
+  --color-accent-hover: #f69bc8;
+  --color-accent-soft: #482639;
+  --color-success: #5ccb94;
+  --color-success-soft: #1d3a2f;
+  --color-error: #f2857b;
+  --color-error-soft: #4a2624;
+  --color-warning-soft: #4a3f1d;
+  --color-chip-hover: #d3d9e3;
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --type-mid-rise: #8ea1ff;
+  --type-mid-rise-soft: #28335a;
+  --type-student: #c39bff;
+  --type-student-soft: #3a2a57;
+  --type-mixed-use: #5fd0c8;
+  --type-mixed-use-soft: #183d3c;
+  --type-rowhouse: #f0ad5c;
+  --type-rowhouse-soft: #45321b;
+}
+
+/* Dark-ink icons are recoloured in the dark theme */
+:root[data-theme="dark"] .icon-ink {
+  filter: invert(1) hue-rotate(180deg);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .icon-ink {
+    filter: invert(1) hue-rotate(180deg);
+  }
 }
 
 *,
@@ -46,6 +138,7 @@ body {
 
 body {
   background: var(--color-paper);
+  transition: background-color 150ms ease;
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-variation-settings: "opsz" 14;
@@ -95,21 +188,22 @@ h4 {
 
 /* Typography: the text styles defined in Figma */
 .t-display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 60px;
-  line-height: 64px;
-  letter-spacing: -1px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 64px;
+  line-height: 68px;
+  letter-spacing: -1.5px;
 }
 .t-h1 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 40px;
-  line-height: 46px;
-  letter-spacing: -0.5px;
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: 38px;
+  line-height: 44px;
+  letter-spacing: -0.8px;
 }
 .t-h2 {
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 22px;
   line-height: 28px;
   letter-spacing: -0.2px;
@@ -131,13 +225,13 @@ h4 {
 }
 .t-small {
   font-weight: 400;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 14px;
+  line-height: 20px;
 }
 .t-label {
   font-weight: 600;
-  font-size: 11px;
-  line-height: 14px;
+  font-size: 12px;
+  line-height: 15px;
   letter-spacing: 0.8px;
   text-transform: uppercase;
 }
@@ -205,11 +299,11 @@ h4 {
     --page-x: 20px;
   }
   .t-display {
-    font-size: 42px;
-    line-height: 46px;
+    font-size: 48px;
+    line-height: 52px;
   }
   .t-h1 {
-    font-size: 32px;
-    line-height: 38px;
+    font-size: 30px;
+    line-height: 36px;
   }
 }

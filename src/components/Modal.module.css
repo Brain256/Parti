@@ -24,6 +24,8 @@
   border-radius: var(--radius-2xl);
   box-shadow: var(--shadow-modal);
   padding: 32px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -39,7 +41,7 @@
 }
 
 .close:hover {
-  background: var(--color-paper);
+  background: var(--color-sunken);
 }
 
 @keyframes fade {

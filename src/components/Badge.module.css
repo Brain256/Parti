@@ -7,7 +7,7 @@
   flex-shrink: 0;
 }
 .neutral {
-  background: var(--color-paper);
+  background: var(--color-sunken);
   color: var(--color-muted);
 }
 .primary {

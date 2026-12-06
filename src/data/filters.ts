@@ -17,9 +17,9 @@ export const filterGroups: FilterGroup[] = [
     id: "climate",
     label: "Climate",
     options: [
-      { id: "cold", label: "Cold / snow" },
-      { id: "temperate", label: "Temperate" },
-      { id: "hot", label: "Hot / arid" },
+      { id: "cold", label: "Cold / snow (Dfa–Dfc)" },
+      { id: "temperate", label: "Temperate (Cfb)" },
+      { id: "hot", label: "Hot / arid (BWh, BSh)" },
     ],
   },
   {

@@ -28,8 +28,8 @@
 }
 
 .selected:hover {
-  background: #2a2d35;
-  border-color: #2a2d35;
+  background: var(--color-chip-hover);
+  border-color: var(--color-chip-hover);
 }
 
 .x {

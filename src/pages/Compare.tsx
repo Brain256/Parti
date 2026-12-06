@@ -5,6 +5,7 @@ import diffDot from "../assets/icons/diff-dot.svg";
 import { Badge } from "../components/Badge";
 import { Button } from "../components/Button";
 import { Chip } from "../components/Chip";
+import { Drawing } from "../components/Drawing";
 import { Photo } from "../components/Photo";
 import { Stepper } from "../components/Stepper";
 import { projectBySlug } from "../data/projects";
@@ -28,17 +29,42 @@ const drawingsText = (p: Project) =>
 
 const rows: RowDef[] = [
   { label: "Climate", value: (p) => `${p.climateZone}: ${p.climateNote}` },
+  { label: "Year", value: (p) => String(p.year) },
   { label: "Storeys / units", value: (p) => `${p.storeys} storeys · ${p.units} units` },
+  { label: "Floor area", value: (p) => p.floorArea },
   { label: "Structure", approach: true, value: (p) => p.structureDetail },
   { label: "Passive strategy", approach: true, value: (p) => p.passiveStrategy },
   { label: "Circulation", approach: true, value: (p) => p.circulation },
+  { label: "Main materials", value: (p) => p.materials.slice(0, 3).map((m) => m.name).join(", ") },
+  {
+    label: "Typical plan (1:200)",
+    value: (p) => (p.drawings.plans ? "plan" : "none"),
+    render: (p) =>
+      p.drawings.plans ? (
+        <div className={s.plan}>
+          <Drawing kind="plan" height={150} radius={8} scale />
+        </div>
+      ) : (
+        <span className="t-small c-muted">No plan drawing yet</span>
+      ),
+  },
   { label: "Drawings available", value: drawingsText },
   {
     label: "Matches your brief",
     value: (p) => String(p.fit.filter((f) => f.ok).length),
     render: (p) => {
       const n = p.fit.filter((f) => f.ok).length;
-      return <Badge tone={n >= 4 ? "success" : "neutral"}>{`${n} of ${p.fit.length}`}</Badge>;
+      const missing = p.fit.filter((f) => !f.ok);
+      return (
+        <div className={s.fitCell}>
+          <Badge tone={n >= 4 ? "success" : "neutral"}>{`${n} of ${p.fit.length}`}</Badge>
+          {missing.map((f) => (
+            <span key={f.label} className="t-small c-muted">
+              Missing: {f.label}
+            </span>
+          ))}
+        </div>
+      );
     },
   },
 ];
@@ -76,7 +102,7 @@ export function Compare() {
     navigate(`/collections/${target.id}`);
   };
 
-  const cols = `220px repeat(${list.length}, minmax(0, 343px))${canAdd ? " minmax(0, 1fr)" : ""}`;
+  const cols = `var(--label-col) repeat(${list.length}, minmax(0, 343px))${canAdd ? " minmax(0, 1fr)" : ""}`;
 
   return (
     <div className="page">
@@ -146,7 +172,7 @@ export function Compare() {
               >
                 <div className={s.labelCell} role="rowheader">
                   {marked && <img src={diffDot} width={10} height={10} alt="Differs:" />}
-                  <span className="t-body-md">{r.label}</span>
+                  <span className={s.rowLabel}>{r.label}</span>
                 </div>
                 {list.map((p) => (
                   <div key={p.slug} className={s.cell} role="cell">

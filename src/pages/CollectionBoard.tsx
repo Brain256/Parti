@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import checkToast from "../assets/icons/check-toast.svg";
-import { Badge } from "../components/Badge";
 import { Button } from "../components/Button";
 import { Chip } from "../components/Chip";
 import { ProjectCard } from "../components/ProjectCard";
@@ -11,6 +10,7 @@ import type { Project } from "../data/types";
 import { useApp } from "../state/AppState";
 import { copyText, lastSearch, plural } from "../lib/util";
 import { NotFound } from "./NotFound";
+import { DocsModal } from "./modals/DocsModal";
 import { MiroModal } from "./modals/MiroModal";
 import s from "./CollectionBoard.module.css";
 
@@ -29,6 +29,7 @@ export function CollectionBoard() {
   const { collections, lastSaved, undoLastSave, dismissLastSaved, showToast } = useApp();
   const [tag, setTag] = useState<string | null>(null);
   const [miroOpen, setMiroOpen] = useState(false);
+  const [docsOpen, setDocsOpen] = useState(false);
 
   const collection = collections.find((c) => c.id === id);
 
@@ -114,7 +115,7 @@ export function CollectionBoard() {
           <Button
             variant="secondary"
             disabled={!items.length}
-            onClick={() => showToast("Google Docs export isn't connected in this prototype yet.")}
+            onClick={() => setDocsOpen(true)}
           >
             Export to Google Docs
           </Button>
@@ -152,16 +153,10 @@ export function CollectionBoard() {
                 <div key={slug} className={s.item}>
                   <ProjectCard
                     project={p}
-                    subtitle={`${p.architect} · ${p.city}`}
+                    variant="collection"
+                    note={note}
+                    isNew={isNew}
                     highlight={isNew ? "success" : undefined}
-                    badges={
-                      <>
-                        {p.drawings.plans && <Badge tone="primary">Plans</Badge>}
-                        {p.drawings.sections && <Badge tone="primary">Sections</Badge>}
-                        {isNew ? <Badge tone="accent">New</Badge> : p.cad ? <Badge tone="accent">CAD</Badge> : null}
-                        {note && <Badge>Note</Badge>}
-                      </>
-                    }
                   />
                   {note && <p className={`t-small c-muted ${s.note}`}>“{note}”</p>}
                 </div>
@@ -171,6 +166,7 @@ export function CollectionBoard() {
         </>
       )}
 
+      <DocsModal open={docsOpen} onClose={() => setDocsOpen(false)} collection={collection} count={items.length} />
       <MiroModal open={miroOpen} onClose={() => setMiroOpen(false)} collection={collection} count={items.length} />
     </div>
   );

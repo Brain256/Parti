@@ -16,13 +16,18 @@ import s from "./Brief.module.css";
 
 const BRIEF_KEY = "parti:brief";
 
+const SAMPLE_BRIEF = `${DEFAULT_BRIEF_TITLE}\n\n${DEFAULT_BRIEF}`;
+
+/** The page starts empty (the "before" state) unless the student already broke down a brief. */
 function loadBrief(): string {
   try {
-    return localStorage.getItem(BRIEF_KEY) ?? `${DEFAULT_BRIEF_TITLE}\n\n${DEFAULT_BRIEF}`;
+    return localStorage.getItem(BRIEF_KEY) ?? "";
   } catch {
-    return `${DEFAULT_BRIEF_TITLE}\n\n${DEFAULT_BRIEF}`;
+    return "";
   }
 }
+
+const previewRows = ["Building type", "Materials", "Strategy", "Site & climate", "Deliverables"];
 
 export function Brief() {
   const navigate = useNavigate();
@@ -51,6 +56,11 @@ export function Brief() {
   const clear = () => {
     setText("");
     setAnalysed("");
+    try {
+      localStorage.removeItem(BRIEF_KEY);
+    } catch {
+      /* ignore */
+    }
   };
 
   const onPdf = (file: File | undefined) => {
@@ -88,10 +98,17 @@ export function Brief() {
             placeholder="Paste your assignment brief here…"
             rows={9}
           />
-          <button type="button" className={s.upload} onClick={() => fileInput.current?.click()}>
-            <img src={docIcon} width={18} height={18} alt="" />
-            <span className="link-btn">Or upload the brief as a PDF</span>
-          </button>
+          <div className={s.uploadRow}>
+            <button type="button" className={s.upload} onClick={() => fileInput.current?.click()}>
+              <img src={docIcon} width={18} height={18} alt="" />
+              <span className="link-btn">Or upload the brief as a PDF</span>
+            </button>
+            {!text && (
+              <button type="button" className="link-btn" onClick={() => setText(SAMPLE_BRIEF)}>
+                Try a sample brief
+              </button>
+            )}
+          </div>
           <input
             ref={fileInput}
             type="file"
@@ -118,7 +135,22 @@ export function Brief() {
           </div>
 
           {!breakdown ? (
-            <p className="t-body c-muted">Paste a brief and press “Break it down” to see its requirements here.</p>
+            <div className={s.before}>
+              <p className="t-body c-muted">
+                Paste a brief and press “Break it down”. We'll fill in these five things, then suggest searches.
+              </p>
+              <ul className={s.reqs}>
+                {previewRows.map((r) => (
+                  <li key={r} className={s.req}>
+                    <span className={s.placeholderDot} aria-hidden />
+                    <div className={s.placeholderText}>
+                      <p className="t-label c-muted">{r}</p>
+                      <span className={s.placeholderBar} aria-hidden />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : (
             <div className={loading || stale ? s.dim : undefined}>
               {stale && !loading && (

@@ -35,6 +35,13 @@ export const projects: Project[] = [
     drawings: { plans: true, sections: true, details: true },
     free: true,
     cad: true,
+    cadFiles: [
+      { kind: "2d", name: "Floor plans, levels 1–4", format: "DWG" },
+      { kind: "2d", name: "Section A–A and elevations", format: "DWG" },
+      { kind: "2d", name: "CLT wall-to-floor connection details", format: "DWG" },
+      { kind: "3d", name: "Whole-building massing model", format: "Rhino 3DM" },
+      { kind: "3d", name: "Typical unit interior model", format: "Rhino 3DM" },
+    ],
     structureShort: "CLT + glulam",
     structureDetail: "CLT walls + glulam frame",
     passiveStrategy: "Light well for stack ventilation and winter daylight",
@@ -52,7 +59,7 @@ export const projects: Project[] = [
     ],
     site: "Sloping infill site on the edge of a 1950s housing estate. Long winter nights and low sun angles drove the compact plan and the central light well.",
     fit: [
-      { label: "Cold climate (Dfc, similar to Waterloo)", ok: true },
+      { label: "Cold climate (Dfc, colder than Waterloo's Dfb)", ok: true },
       { label: "Mid-rise apartments, 48 units", ok: true },
       { label: "Mass timber (CLT) structure", ok: true },
       { label: "Passive ventilation and daylight", ok: true },
@@ -126,6 +133,11 @@ export const projects: Project[] = [
     drawings: { plans: true, sections: false, details: true },
     free: false,
     cad: true,
+    cadFiles: [
+      { kind: "2d", name: "Floor plans, typical and ground", format: "DWG" },
+      { kind: "2d", name: "Timber-to-concrete-core connection details", format: "DWG" },
+      { kind: "3d", name: "Structural frame model", format: "Rhino 3DM" },
+    ],
     structureShort: "Timber on concrete",
     structureDetail: "Mass-timber floors on a concrete core",
     passiveStrategy: "Deep window reveals shade summer sun",
@@ -214,6 +226,11 @@ export const projects: Project[] = [
     drawings: { plans: false, sections: true, details: true },
     free: false,
     cad: true,
+    cadFiles: [
+      { kind: "2d", name: "Courtyard sections and elevations", format: "DWG" },
+      { kind: "3d", name: "Whole-building massing model", format: "Rhino 3DM" },
+      { kind: "3d", name: "Courtyard gallery access model", format: "SketchUp" },
+    ],
     structureShort: "Glulam + stone",
     structureDetail: "Glulam frame on a stone-clad base",
     passiveStrategy: "Courtyard shelters units from winter wind",
@@ -371,6 +388,29 @@ export const projects: Project[] = [
 
 export const projectBySlug = (slug: string): Project | undefined => projects.find((p) => p.slug === slug);
 
+/** APA 7 citation for the building itself, crediting the architect as the original source. */
 export function citation(p: Project): string {
-  return `${p.architect}. (${p.year}). ${p.name} [Residential building]. Parti. parti.app/p/${p.slug}`;
+  return `${p.architect}. (${p.year}). ${p.name} [Residential building]. ${p.city}, ${p.country}. Drawings and photographs © ${p.architect}. Retrieved from Parti: parti.app/p/${p.slug}`;
+}
+
+export const has2dDrawings = (p: Project) => p.drawings.plans || p.drawings.sections || p.drawings.details;
+export const has3dModel = (p: Project) => !!p.cadFiles?.some((f) => f.kind === "3d");
+
+export const typeLabels: Record<Project["type"], string> = {
+  "mid-rise": "Mid-rise housing",
+  student: "Student housing",
+  "mixed-use": "Mixed-use",
+  rowhouse: "Rowhouses",
+};
+
+/** Other projects that share the most with this one (type, climate, structure). */
+export function similarProjects(p: Project, n = 3): Project[] {
+  const score = (q: Project) =>
+    (q.type === p.type ? 2 : 0) + (q.climate === p.climate ? 2 : 0) + q.structure.filter((x) => p.structure.includes(x)).length;
+  return projects
+    .filter((q) => q.slug !== p.slug)
+    .map((q) => ({ q, sc: score(q) }))
+    .sort((a, b) => b.sc - a.sc || b.q.year - a.q.year)
+    .slice(0, n)
+    .map((x) => x.q);
 }

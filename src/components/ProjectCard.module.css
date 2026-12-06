@@ -13,7 +13,7 @@
 }
 
 .card:hover {
-  box-shadow: 0 8px 24px rgba(22, 24, 29, 0.08);
+  box-shadow: var(--shadow-card);
   transform: translateY(-1px);
 }
 
@@ -36,4 +36,59 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+/* Colour-coded project type */
+.card {
+  border-top: 3px solid var(--type, var(--color-line));
+}
+
+.type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--type);
+  white-space: nowrap;
+}
+
+.typeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--type);
+}
+
+/* Collection layout */
+.collectionBody {
+  position: relative;
+  flex: 1 0 auto;
+  padding-bottom: 40px;
+}
+
+.collectionTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.collectionText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kinds {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.noteIcon {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
 }

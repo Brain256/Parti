@@ -2,6 +2,7 @@ import lockIcon from "../../assets/icons/lock.svg";
 import checkIcon from "../../assets/icons/check-green.svg";
 import { Badge } from "../../components/Badge";
 import { Button } from "../../components/Button";
+import { CadFileList } from "../../components/CadFileList";
 import { CloseButton, Modal } from "../../components/Modal";
 import type { Project } from "../../data/types";
 import { useApp } from "../../state/AppState";
@@ -37,6 +38,14 @@ export function PaywallModal({ open, onClose, project }: { open: boolean; onClos
         Get the editable DWG and Rhino files for {project.name} so you can model from real details instead of tracing
         screenshots.
       </p>
+      {project.cadFiles && (
+        <div className={m.panel} style={{ display: "block" }}>
+          <p className="t-body-md" style={{ marginBottom: 10 }}>
+            What's in the {project.name} download
+          </p>
+          <CadFileList files={project.cadFiles} />
+        </div>
+      )}
       <ul className={m.list}>
         {benefits.map((b) => (
           <li key={b} className={m.listItem}>

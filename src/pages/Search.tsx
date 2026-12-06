@@ -91,17 +91,22 @@ export function Search() {
       <div className={s.body}>
         <aside className={`card ${s.filters}`} aria-label="Filters">
           <div className={s.filtersHead}>
-            <img src={filtersIcon} width={18} height={18} alt="" />
+            <img src={filtersIcon} width={18} height={18} alt="" className="icon-ink" />
             <h2 className="t-h3">Filters</h2>
           </div>
           {filterGroups.map((g) => (
             <fieldset key={g.id} className={s.group}>
               <legend className="t-label c-muted">{g.label}</legend>
-              {g.options.map((o) => (
-                <Checkbox key={o.id} checked={filters[g.id].includes(o.id)} onChange={() => onToggle(g.id, o.id)}>
-                  {o.label}
-                </Checkbox>
-              ))}
+              {g.options.map((o) => {
+                const checked = filters[g.id].includes(o.id);
+                // How many results there would be with this option ticked
+                const n = checked ? results.length : runSearch(q, toggleFilter(filters, g.id, o.id)).length;
+                return (
+                  <Checkbox key={o.id} checked={checked} onChange={() => onToggle(g.id, o.id)}>
+                    {o.label} <span className="c-muted">({n})</span>
+                  </Checkbox>
+                );
+              })}
             </fieldset>
           ))}
         </aside>

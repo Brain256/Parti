@@ -3,7 +3,8 @@
   width: 100%;
   overflow: hidden;
   flex-shrink: 0;
-  background: var(--color-surface);
+  /* Drawings stay on a white sheet in both themes */
+  background: #ffffff;
 }
 
 .fill {
@@ -35,4 +36,22 @@
 .level {
   color: #16181d;
   font-size: 10px;
+}
+
+.scale {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  line-height: 1;
+  color: #16181d;
+}
+
+.north {
+  position: absolute;
+  right: 10px;
+  top: 8px;
 }

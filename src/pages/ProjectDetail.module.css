@@ -184,7 +184,7 @@
   gap: 2px;
   padding: 10px 12px;
   border-radius: var(--radius-md);
-  background: var(--color-paper);
+  background: var(--color-sunken);
 }
 
 @media (max-width: 1100px) {
@@ -200,5 +200,42 @@
 @media (max-width: 640px) {
   .drawings {
     flex-direction: column;
+  }
+}
+
+.metaList {
+  margin: 4px 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metaList > div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.metaList dd {
+  margin: 0;
+}
+
+.similar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.similarGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 860px) {
+  .similarGrid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

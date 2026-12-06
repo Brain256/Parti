@@ -43,7 +43,7 @@
   gap: 12px;
   padding: 12px 16px;
   border-radius: 12px;
-  background: var(--color-paper);
+  background: var(--color-sunken);
 }
 
 .panelText {
@@ -173,7 +173,7 @@
   padding: 12px 14px;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-line);
-  background: var(--color-paper);
+  background: var(--color-sunken);
   font-size: 13px;
   line-height: 18px;
   resize: vertical;

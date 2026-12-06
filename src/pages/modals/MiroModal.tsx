@@ -6,6 +6,7 @@ import { CloseButton, Modal } from "../../components/Modal";
 import type { Collection } from "../../data/types";
 import { useApp } from "../../state/AppState";
 import { plural, wait } from "../../lib/util";
+import { MiroBoardPreview } from "./ExportPreview";
 import m from "./modals.module.css";
 
 type Phase = "confirm" | "exporting" | "error" | "success";
@@ -95,6 +96,7 @@ export function MiroModal({ open, onClose, collection, count }: MiroModalProps) 
           </li>
         ))}
       </ul>
+      {phase !== "error" && <MiroBoardPreview collection={collection} />}
       <div className={m.panel}>
         <div className={m.panelText}>
           <p className="t-body-md" style={{ whiteSpace: "pre-wrap" }}>

@@ -10,13 +10,15 @@ interface DrawingProps {
   height: number;
   radius?: number;
   className?: string;
+  /** Show a 1:200 scale bar (and a north arrow on plans) */
+  scale?: boolean;
 }
 
 /**
  * Labelled plan / section drawing from the Figma "Drawing" component.
  * Layers are positioned with the same percentage insets as the design so it scales to any box.
  */
-export function Drawing({ kind, height, radius = 0, className }: DrawingProps) {
+export function Drawing({ kind, height, radius = 0, className, scale }: DrawingProps) {
   return (
     <div
       className={[s.drawing, className ?? ""].join(" ")}
@@ -54,6 +56,22 @@ export function Drawing({ kind, height, radius = 0, className }: DrawingProps) {
           <span className={`${s.label} ${s.level}`} style={{ top: "64.29%", left: "12%" }}>L2</span>
           <span className={`${s.label} ${s.level}`} style={{ top: "80.36%", left: "12%" }}>L1</span>
         </>
+      )}
+      {scale && (
+        <div className={s.scale} aria-label="Scale 1:200">
+          <svg width="64" height="10" viewBox="0 0 64 10" aria-hidden>
+            <rect x="0.5" y="2.5" width="16" height="5" fill="#16181d" />
+            <rect x="16.5" y="2.5" width="16" height="5" fill="#ffffff" stroke="#16181d" />
+            <rect x="32.5" y="2.5" width="31" height="5" fill="#16181d" />
+          </svg>
+          <span>0 · 5 · 10 m · 1:200</span>
+        </div>
+      )}
+      {scale && kind === "plan" && (
+        <svg className={s.north} width="22" height="30" viewBox="0 0 22 30" aria-label="North arrow">
+          <path d="M11 2 L18 22 L11 18 L4 22 Z" fill="#16181d" />
+          <text x="11" y="29.5" fontSize="8" textAnchor="middle" fill="#16181d" fontFamily="sans-serif">N</text>
+        </svg>
       )}
     </div>
   );

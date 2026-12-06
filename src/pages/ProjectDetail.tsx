@@ -9,7 +9,9 @@ import { Button } from "../components/Button";
 import { Chip } from "../components/Chip";
 import { Drawing } from "../components/Drawing";
 import { Photo } from "../components/Photo";
-import { citation, projectBySlug } from "../data/projects";
+import { citation, projectBySlug, similarProjects } from "../data/projects";
+import { CadFileList } from "../components/CadFileList";
+import { ProjectCard, TypeTag } from "../components/ProjectCard";
 import { useApp } from "../state/AppState";
 import { copyText, lastSearch } from "../lib/util";
 import { NotFound } from "./NotFound";
@@ -64,11 +66,30 @@ export function ProjectDetail() {
 
       <header className={s.header}>
         <div className={s.titleBlock}>
+          <TypeTag project={p} />
           <h1 className="t-h1">{p.name}</h1>
-          <p className={`t-body c-muted ${s.meta}`}>
-            {p.architect}&nbsp;&nbsp;·&nbsp;&nbsp;{p.city}, {p.country}&nbsp;&nbsp;·&nbsp;&nbsp;{p.year}&nbsp;&nbsp;·&nbsp;&nbsp;
-            {p.units} units, {p.storeys} storeys
-          </p>
+          <dl className={s.metaList}>
+            <div>
+              <dt className="t-label c-muted">Architect</dt>
+              <dd className="t-body-md">{p.architect}</dd>
+            </div>
+            <div>
+              <dt className="t-label c-muted">Location</dt>
+              <dd className="t-body-md">
+                {p.city}, {p.country}
+              </dd>
+            </div>
+            <div>
+              <dt className="t-label c-muted">Year</dt>
+              <dd className="t-body-md">{p.year}</dd>
+            </div>
+            <div>
+              <dt className="t-label c-muted">Size</dt>
+              <dd className="t-body-md">
+                {p.storeys} storeys · {p.units} units
+              </dd>
+            </div>
+          </dl>
           <div className={s.badges}>
             {p.drawings.plans && <Badge tone="primary">Plans</Badge>}
             {p.drawings.sections && <Badge tone="primary">Sections</Badge>}
@@ -117,11 +138,11 @@ export function ProjectDetail() {
               <div className={s.drawings}>
                 {p.drawings.plans && (
                   <figure className={`card ${s.drawingCard}`}>
-                    <Drawing kind="plan" height={260} radius={10} />
+                    <Drawing kind="plan" height={260} radius={10} scale />
                     <figcaption className={s.caption}>
                       <div className={s.captionHead}>
                         <span className="t-h3">Typical floor plan</span>
-                        <span className="t-small c-muted">Labelled · 300 dpi</span>
+                        <span className="t-small c-muted">1:200 · 300 dpi</span>
                       </div>
                       <p className="t-small c-muted">{p.planCaption}</p>
                     </figcaption>
@@ -129,11 +150,11 @@ export function ProjectDetail() {
                 )}
                 {p.drawings.sections && (
                   <figure className={`card ${s.drawingCard}`}>
-                    <Drawing kind="section" height={260} radius={10} />
+                    <Drawing kind="section" height={260} radius={10} scale />
                     <figcaption className={s.caption}>
                       <div className={s.captionHead}>
                         <span className="t-h3">Section A–A</span>
-                        <span className="t-small c-muted">Labelled · 300 dpi</span>
+                        <span className="t-small c-muted">1:200 · 300 dpi</span>
                       </div>
                       <p className="t-small c-muted">{p.sectionCaption}</p>
                     </figcaption>
@@ -228,6 +249,16 @@ export function ProjectDetail() {
             </div>
           </section>
 
+          {p.cadFiles && (
+            <section className={`card ${s.side}`}>
+              <div className={s.sideHead}>
+                <h2 className="t-h3">Included CAD files</h2>
+                <Badge tone="accent">Pro</Badge>
+              </div>
+              <CadFileList files={p.cadFiles} />
+            </section>
+          )}
+
           <section className={`card ${s.side}`}>
             <div className={s.sideHead}>
               <h2 className="t-h3">Citation (APA 7)</h2>
@@ -239,6 +270,17 @@ export function ProjectDetail() {
           </section>
         </aside>
       </div>
+
+      <section className={s.similar} aria-labelledby="similar-title">
+        <h2 id="similar-title" className="t-h2">
+          Similar precedents
+        </h2>
+        <div className={s.similarGrid}>
+          {similarProjects(p).map((q) => (
+            <ProjectCard key={q.slug} project={q} />
+          ))}
+        </div>
+      </section>
 
       <PaywallModal open={paywallOpen} onClose={() => setPaywallOpen(false)} project={p} />
       <SaveModal open={saveOpen} onClose={() => setSaveOpen(false)} project={p} />

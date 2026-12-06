@@ -8,6 +8,12 @@ export interface BriefFit {
   ok: boolean;
 }
 
+export interface CadFile {
+  kind: "2d" | "3d";
+  name: string;
+  format: string;
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -31,6 +37,8 @@ export interface Project {
   drawings: { plans: boolean; sections: boolean; details: boolean };
   free: boolean;
   cad: boolean;
+  /** What the Pro CAD download contains: 2D drawings and 3D models */
+  cadFiles?: CadFile[];
   structureShort: string;
   structureDetail: string;
   passiveStrategy: string;

@@ -19,7 +19,7 @@ export function Layout() {
         <Outlet />
       </main>
       <footer className={s.footer}>
-        <span className="t-small c-muted">Parti prototype · sample data only</span>
+        <span className="t-small c-muted">Parti prototype · sample data only · drawings and photos are credited to their architects</span>
         <button type="button" className={`t-small ${s.reset}`} onClick={resetDemo}>
           Reset demo data
         </button>
