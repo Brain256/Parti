@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import backIcon from "../assets/icons/back.svg";
 import bulbIcon from "../assets/icons/bulb.svg";
@@ -9,6 +9,7 @@ import { Button } from "../components/Button";
 import { Chip } from "../components/Chip";
 import { Drawing } from "../components/Drawing";
 import { Photo } from "../components/Photo";
+import { massing } from "../data/massing";
 import { citation, projectBySlug, similarProjects } from "../data/projects";
 import { CadFileList } from "../components/CadFileList";
 import { ProjectCard, TypeTag } from "../components/ProjectCard";
@@ -19,7 +20,10 @@ import { PaywallModal } from "./modals/PaywallModal";
 import { SaveModal } from "./modals/SaveModal";
 import s from "./ProjectDetail.module.css";
 
-type Tab = "drawings" | "photos" | "materials" | "site";
+type Tab = "drawings" | "model" | "photos" | "materials" | "site";
+
+// The 3D viewer (and the three.js library) only downloads when someone opens the 3D tab.
+const MassingViewer = lazy(() => import("../components/MassingViewer"));
 
 export function ProjectDetail() {
   const { slug = "" } = useParams();
@@ -122,6 +126,11 @@ export function ProjectDetail() {
             <Chip role="tab" selected={tab === "drawings"} aria-selected={tab === "drawings"} onClick={() => setTab("drawings")}>
               Drawings ({drawingCount})
             </Chip>
+            {massing[p.slug] && (
+              <Chip role="tab" selected={tab === "model"} aria-selected={tab === "model"} onClick={() => setTab("model")}>
+                3D model
+              </Chip>
+            )}
             <Chip role="tab" selected={tab === "photos"} aria-selected={tab === "photos"} onClick={() => setTab("photos")}>
               Photos (1)
             </Chip>
@@ -164,6 +173,20 @@ export function ProjectDetail() {
                   <p className="t-body c-muted">Only detail drawings are available for this project.</p>
                 )}
               </div>
+            )}
+            {tab === "model" && massing[p.slug] && (
+              <figure className={`card ${s.drawingCard}`}>
+                <Suspense fallback={<div className={s.modelLoading}>Loading 3D model…</div>}>
+                  <MassingViewer model={massing[p.slug]} label={p.name} />
+                </Suspense>
+                <figcaption className={s.caption}>
+                  <div className={s.captionHead}>
+                    <span className="t-h3">Massing model</span>
+                    <span className="t-small c-muted">Simplified · free to view</span>
+                  </div>
+                  <p className="t-small c-muted">{massing[p.slug].caption}</p>
+                </figcaption>
+              </figure>
             )}
             {tab === "photos" && (
               <figure className={`card ${s.drawingCard}`}>

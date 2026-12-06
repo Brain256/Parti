@@ -239,3 +239,13 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.modelLoading {
+  height: 440px;
+  border-radius: 10px;
+  background: var(--color-sunken);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted);
+}
